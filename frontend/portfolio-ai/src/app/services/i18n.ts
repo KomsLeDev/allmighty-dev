@@ -6,10 +6,9 @@ export type Lang = 'fr' | 'en';
 type Dict = Record<string, string>;
 
 const FR: Dict = {
-  'nav.about': 'À PROPOS',
   'nav.skills': 'COMPÉTENCES',
   'nav.experience': 'EXPÉRIENCES',
-  'nav.projects': 'PROJETS',
+  'nav.security': 'SÉCURITÉ',
   'nav.devops': 'DEVOPS',
   'nav.damageDetector': 'PROJET IA',
   'nav.labs': 'LABS',
@@ -29,10 +28,8 @@ const FR: Dict = {
   'hero.downloadCv': 'Télécharger le CV',
   'stats.experience': "ans d'alternance",
   'stats.technologies': 'technologies',
-  'stats.projects': 'projets réalisés',
 
   'chat.title': 'Assistant IA',
-  'chat.idlePrompt': 'Posez-moi une question<br />sur le parcours de Kong-Meng !',
   'chat.thinking': 'En train de réfléchir...',
   'chat.talking': "En train d'écrire...",
   'chat.placeholder': 'Écrivez votre question...',
@@ -40,12 +37,19 @@ const FR: Dict = {
   'chat.greeting': 'Bonjour ! Je suis votre assistant IA. Posez-moi une question sur le parcours, les compétences ou les projets de Kong-Meng.',
   'chat.noAnswer': "Je n'ai pas reçu de réponse.",
   'chat.error': 'Erreur : impossible de contacter le backend.',
-  'chat.expand': 'Agrandir le chat',
-  'chat.collapse': 'Réduire le chat',
+  'chat.open': "Discuter avec l'assistant",
+  'chat.close': 'Fermer le chat',
+  'aiSection.hint': 'Le chat reste accessible à tout moment via le bouton en bas à droite de la page.',
+  'home.security.label': 'CYBERSÉCURITÉ',
+  'home.security.title': 'Un site sécurisé par conception',
+  'home.security.cta': "Lire l'étude de cas",
+  'home.security.before': 'avant',
+  'home.security.after': 'après',
+  'devops.archCta': "Voir le schéma d'architecture",
 
   'aiSection.label': "L'ASSISTANT IA",
   'aiSection.title': 'Comment fonctionne le chat',
-  'aiSection.text': "Le chat ci-dessus est propulsé par l'API Claude d'Anthropic (modèle Haiku), appelée depuis mon backend Spring Boot. Ce n'est pas un simple habillage conversationnel : à chaque question, le serveur construit dynamiquement un prompt système à partir de mes données réelles — profil, expériences, compétences et projets — stockées en JSON et exposées par ma propre API. L'IA est donc contrainte à ce contexte : elle ne répond jamais au hasard, et dit honnêtement quand une information n'y figure pas plutôt que de l'inventer. L'objectif est de donner aux recruteurs un moyen interactif d'explorer mon profil, avec des réponses toujours fidèles à la réalité.",
+  'aiSection.text': "L'assistant de ce site est propulsé par l'API Claude d'Anthropic (modèle Haiku), appelée depuis mon backend Spring Boot. Ce n'est pas un simple habillage conversationnel : à chaque question, le serveur construit dynamiquement un prompt système à partir de mes données réelles — profil, expériences, compétences et projets — stockées en JSON et exposées par ma propre API. L'IA est donc contrainte à ce contexte : elle ne répond jamais au hasard, et dit honnêtement quand une information n'y figure pas plutôt que de l'inventer. L'objectif est de donner aux recruteurs un moyen interactif d'explorer mon profil, avec des réponses toujours fidèles à la réalité.",
 
   'siteAbout.label': 'À PROPOS DE CE SITE',
   'siteAbout.title': 'Comment ce portfolio est construit',
@@ -83,9 +87,6 @@ const FR: Dict = {
   'cyberFormation.mission2': "Bases en cours d'acquisition : réseau (OSI, TCP/IP), systèmes Linux & Windows, méthodologie de test d'intrusion, Python, durcissement des systèmes, analyse de risques EBIOS RM, bases SOC/SIEM (Splunk)",
   'cyberFormation.mission3': 'TryHackMe — parcours Pre Security en cours',
 
-  'projects.label': 'PROJETS RÉALISÉS',
-  'projects.title': 'Quelques projets',
-  'projects.viewProject': 'Voir le projet →',
 
   'damageDetector.label': "EN DEHORS D'ANGULAR",
   'damageDetector.title': 'Un peu de React et Node.js',
@@ -130,9 +131,6 @@ const FR: Dict = {
   'secCase.story.lesson2': 'Centraliser les secrets en variables d\'environnement dès le premier jour, pas après coup',
   'secCase.story.lesson3': 'Ajouter gitleaks en CI comme filet de sécurité supplémentaire, pas comme seule ligne de défense',
 
-  'devops.label': 'COULISSES TECHNIQUES',
-  'devops.title': 'De Git à la production',
-  'devops.intro': "Ce portfolio est aussi l'occasion de mettre en place un début de démarche DevOps : Docker pour reproduire fidèlement l'environnement dans lequel l'application va tourner, et GitHub Actions pour tester et vérifier automatiquement chaque déploiement avant qu'il n'arrive en production.",
   'devops.git.title': 'Versioning',
   'devops.git.desc': 'Un monorepo Git (frontend Angular + backend Spring Boot) versionné sur GitHub.',
   'devops.ci.title': 'Intégration continue',
@@ -146,7 +144,6 @@ const FR: Dict = {
   'devops.terminal.ci': '6 jobs CI passés (tests, lint, scan de sécurité)',
   'devops.terminal.docker': 'image construite, multi-stage, < 50 Mo',
   'devops.terminal.deploy': 'déployé sur Railway (API) + Vercel (frontend)',
-  'devops.caseStudyLink': "Lire l'étude de cas complète : sécuriser ce portfolio →",
 
   'footer.copyright': '© 2026 Kong-Meng Yang',
 
@@ -173,10 +170,9 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
-  'nav.about': 'ABOUT',
   'nav.skills': 'SKILLS',
   'nav.experience': 'EXPERIENCE',
-  'nav.projects': 'PROJECTS',
+  'nav.security': 'SECURITY',
   'nav.devops': 'DEVOPS',
   'nav.damageDetector': 'AI PROJECT',
   'nav.labs': 'LABS',
@@ -196,10 +192,8 @@ const EN: Dict = {
   'hero.downloadCv': 'Download CV',
   'stats.experience': 'years of experience',
   'stats.technologies': 'technologies',
-  'stats.projects': 'projects delivered',
 
   'chat.title': 'AI Assistant',
-  'chat.idlePrompt': "Ask me a question<br />about Kong-Meng's background!",
   'chat.thinking': 'Thinking...',
   'chat.talking': 'Typing...',
   'chat.placeholder': 'Type your question...',
@@ -207,12 +201,19 @@ const EN: Dict = {
   'chat.greeting': "Hello! I'm your AI assistant. Ask me a question about Kong-Meng's background, skills or projects.",
   'chat.noAnswer': "I didn't receive an answer.",
   'chat.error': 'Error: unable to reach the backend.',
-  'chat.expand': 'Expand chat',
-  'chat.collapse': 'Collapse chat',
+  'chat.open': 'Chat with the assistant',
+  'chat.close': 'Close chat',
+  'aiSection.hint': 'The chat stays available at any time from the button at the bottom right of the page.',
+  'home.security.label': 'CYBERSECURITY',
+  'home.security.title': 'Secure by design',
+  'home.security.cta': 'Read the case study',
+  'home.security.before': 'before',
+  'home.security.after': 'after',
+  'devops.archCta': 'View the architecture diagram',
 
   'aiSection.label': 'THE AI ASSISTANT',
   'aiSection.title': 'How the chat works',
-  'aiSection.text': "The chat above is powered by Anthropic's Claude API (Haiku model), called from my Spring Boot backend. It isn't just a chat widget bolted on top: on every question, the server dynamically builds a system prompt from my actual data — profile, experience, skills and projects — stored as JSON and served through my own API. The AI is constrained to that context: it never answers at random, and honestly says when something isn't covered rather than making it up. The goal is to give recruiters an interactive way to explore my background, with answers that always stay grounded in reality.",
+  'aiSection.text': "This site's assistant is powered by Anthropic's Claude API (Haiku model), called from my Spring Boot backend. It isn't just a chat widget bolted on top: on every question, the server dynamically builds a system prompt from my actual data — profile, experience, skills and projects — stored as JSON and served through my own API. The AI is constrained to that context: it never answers at random, and honestly says when something isn't covered rather than making it up. The goal is to give recruiters an interactive way to explore my background, with answers that always stay grounded in reality.",
 
   'siteAbout.label': 'ABOUT THIS SITE',
   'siteAbout.title': 'How this portfolio is built',
@@ -250,9 +251,6 @@ const EN: Dict = {
   'cyberFormation.mission2': 'Foundations currently being acquired: networking (OSI, TCP/IP), Linux & Windows systems, penetration testing methodology, Python, system hardening, EBIOS RM risk analysis, SOC/SIEM basics (Splunk)',
   'cyberFormation.mission3': 'TryHackMe — Pre Security path in progress',
 
-  'projects.label': 'FEATURED PROJECTS',
-  'projects.title': 'Some of my projects',
-  'projects.viewProject': 'View project →',
 
   'damageDetector.label': 'OUTSIDE ANGULAR',
   'damageDetector.title': 'A bit of React and Node.js',
@@ -297,9 +295,6 @@ const EN: Dict = {
   'secCase.story.lesson2': 'Centralize secrets as environment variables from day one, not as an afterthought',
   'secCase.story.lesson3': 'Add gitleaks in CI as an extra safety net, not as the only line of defense',
 
-  'devops.label': 'BEHIND THE SCENES',
-  'devops.title': 'From Git to production',
-  'devops.intro': "This portfolio has also been a chance to put in place the beginnings of a DevOps practice: Docker to faithfully reproduce the environment the app will run in, and GitHub Actions to automatically test and verify every deployment before it reaches production.",
   'devops.git.title': 'Versioning',
   'devops.git.desc': 'A Git monorepo (Angular frontend + Spring Boot backend) versioned on GitHub.',
   'devops.ci.title': 'Continuous Integration',
@@ -313,7 +308,6 @@ const EN: Dict = {
   'devops.terminal.ci': '6 CI jobs passed (tests, lint, security scan)',
   'devops.terminal.docker': 'image built, multi-stage, < 50 MB',
   'devops.terminal.deploy': 'deployed on Railway (API) + Vercel (frontend)',
-  'devops.caseStudyLink': 'Read the full case study: securing this portfolio →',
 
   'footer.copyright': '© 2026 Kong-Meng Yang',
 

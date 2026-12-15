@@ -24,14 +24,13 @@ export class App implements OnInit, AfterViewChecked {
   @ViewChild('messagesContainer') messagesContainer!: ElementRef;
 
   profile: any = null;
-  projects: any[] = [];
   skills: any = {};
   experiences: any[] = [];
   labs: any[] = [];
   isLoading = false;
   userMessage = '';
   robotMood: 'idle' | 'thinking' | 'talking' = 'idle';
-  chatExpanded = false;
+  chatOpen = false;
   zoomedImage: string | null = null;
   damageDetectorUrl = environment.damageDetectorUrl;
 
@@ -60,14 +59,6 @@ export class App implements OnInit, AfterViewChecked {
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Erreur lors du chargement du profil :', err)
-    });
-
-    this.portfolioService.getProjects().subscribe({
-      next: (data: any) => {
-        this.projects = data as any[];
-        this.cdr.detectChanges();
-      },
-      error: (err) => console.error('Erreur lors du chargement des projets :', err)
     });
 
     this.portfolioService.getSkills().subscribe({
@@ -99,8 +90,8 @@ export class App implements OnInit, AfterViewChecked {
     this.i18n.switchTo(lang);
   }
 
-  toggleChatExpanded(): void {
-    this.chatExpanded = !this.chatExpanded;
+  toggleChat(): void {
+    this.chatOpen = !this.chatOpen;
   }
 
   openZoom(src: string): void {
@@ -186,10 +177,6 @@ export class App implements OnInit, AfterViewChecked {
       event.preventDefault();
       this.sendMessage();
     }
-  }
-
-  visibleProjects(): any[] {
-    return this.projects.filter((p: any) => !p.linkedToExperience);
   }
 
   getSkillCategories(): string[] {
