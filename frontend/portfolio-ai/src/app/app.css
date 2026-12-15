@@ -838,6 +838,23 @@ h1 {
 .messages::-webkit-scrollbar { width: 5px; }
 .messages::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
+.chat-disabled {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  color: var(--text-muted);
+}
+.chat-disabled svg { color: #f59e0b; }
+.chat-disabled strong { color: var(--text); font-size: 15px; }
+.chat-disabled p { font-size: 13px; line-height: 1.6; }
+.chat-disabled a { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-green); }
+
 .message-row { display: flex; }
 .user-row { justify-content: flex-end; }
 

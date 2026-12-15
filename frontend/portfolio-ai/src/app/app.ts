@@ -31,6 +31,9 @@ export class App implements OnInit, AfterViewChecked {
   userMessage = '';
   robotMood: 'idle' | 'thinking' | 'talking' = 'idle';
   chatOpen = false;
+  readonly chatEnabled = environment.chatEnabled;
+  emailCopied = false;
+  private readonly email = 'komsyang@gmail.com';
   zoomedImage: string | null = null;
   damageDetectorUrl = environment.damageDetectorUrl;
 
@@ -90,6 +93,17 @@ export class App implements OnInit, AfterViewChecked {
     this.i18n.switchTo(lang);
   }
 
+  copyEmail(): void {
+    navigator.clipboard.writeText(this.email).then(() => {
+      this.emailCopied = true;
+      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.emailCopied = false;
+        this.cdr.detectChanges();
+      }, 2000);
+    });
+  }
+
   toggleChat(): void {
     this.chatOpen = !this.chatOpen;
   }
@@ -126,7 +140,7 @@ export class App implements OnInit, AfterViewChecked {
 
   sendMessage(): void {
     const message = this.userMessage.trim();
-    if (!message || this.isLoading) return;
+    if (!message || this.isLoading || !this.chatEnabled) return;
 
     this.messages = [...this.messages, { from: 'user', text: message, time: this.currentTime() }];
     this.userMessage = '';

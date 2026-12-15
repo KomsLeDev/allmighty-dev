@@ -49,6 +49,12 @@ public class ChatService {
                 : "Posez-moi une question sur le parcours, les compétences ou les projets de Kong-Meng.";
         }
 
+        if (apiKey == null || apiKey.isBlank()) {
+            return isEnglish
+                ? "The AI assistant is disabled in this environment: no API key is provided, by design (secrets are never shipped in the repository or Docker images)."
+                : "L'assistant IA est désactivé dans cet environnement : aucune clé API n'est fournie, volontairement (les secrets ne sont jamais embarqués dans le dépôt ni dans les images Docker).";
+        }
+
         if (INJECTION_PATTERN.matcher(userMessage).find()) {
             System.out.println("Tentative potentielle d'injection de prompt detectee : " + userMessage);
         }
